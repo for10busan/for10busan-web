@@ -457,6 +457,8 @@ footer{background:linear-gradient(180deg,#ffdfe3 0%,#ffbfc8 100%)}
 .ev.na{background:#e2f5f7;border-color:#0e97ab;color:#0a6b79}
 .ev.da{background:#fdf4d6;border-color:#d19b00;color:#7a5900}
 .ev .sd{white-space:nowrap}
+.cd{display:flex;flex-direction:column}
+.cd ul.bt{margin-top:auto;padding-top:6px}
 .agenda{display:none}
 .schnote{margin:18px 0 0;font-size:13px;color:#6b6b70}
 @media (max-width:1023px){.schwrap{grid-template-columns:minmax(0,1fr)}.schside{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 24px;align-items:start}.schside .yy{grid-row:span 4;font-size:52px}.schside .etc{grid-column:2/-1}.dday{grid-template-columns:repeat(2,minmax(0,1fr))}.cd{min-height:104px}.ev{font-size:11px}}
@@ -1076,7 +1078,7 @@ function build(s){
   s.events.forEach(function(e){var a=pd(e[0]),b=e[3]?pd(e[3]):a;for(var d=new Date(a);d<=b;d.setDate(d.getDate()+1)){var k=key(d);(map[k]=map[k]||[]).push({k:e[1],t:e[2]});}});
   $('schtitle').textContent=s.title;
   var h='<p class="yy">'+esc(s.year||'')+'</p>';
-  (s.side||[]).forEach(function(x){h+='<div><h3>'+esc(x.h)+'</h3><p>'+esc(x.v)+'</p></div>';});
+  (s.side||[]).forEach(function(x){h+='<div><h3>'+esc(x.h)+'</h3><p>'+esc(x.v).replace(/\n/g,'<br>')+'</p></div>';});
   if(s.etc&&s.etc.length){h+='<div class="etc"><h3>기타 일정</h3><ul>';s.etc.forEach(function(x){var a=pd(x[0]),b=x[2]?pd(x[2]):a;h+='<li'+(b<today?' class="past"':'')+'><b>'+md(a)+(x[2]?' ~ '+md(b):'')+'</b>'+esc(x[1])+'</li>';});h+='</ul></div>';}
   $('schside').innerHTML=h;
   /* D-day */
@@ -1101,7 +1103,7 @@ function render(){
   for(var d=new Date(st);d<=en;d.setDate(d.getDate()+1)){
     var k=key(d),L=map[k]||[],c='cd',out=d.getMonth()!==mo,dw=d.getDay();
     if(out)c+=' out';if(dw===0)c+=' sun';if(dw===6)c+=' sat';if(hol[k])c+=' hol';if(k===tk)c+=' today';else if(k<tk)c+=' past';
-    g+='<div class="'+c+'"><div class="cdn"><b>'+d.getDate()+'</b></div>'+(L.length||hol[k]?'<ul>'+(hol[k]?'<li class="ev hd">'+esc(hol[k])+'</li>':'')+chips(L)+'</ul>':'')+'</div>';
+    g+='<div class="'+c+'"><div class="cdn"><b>'+d.getDate()+'</b></div>'+(function(){var A=L.filter(function(e){return !/^(iv|rs|nt)$/.test(e.k);}),B=L.filter(function(e){return /^(iv|rs|nt)$/.test(e.k);});return (A.length||hol[k]?'<ul>'+(hol[k]?'<li class="ev hd">'+esc(hol[k])+'</li>':'')+chips(A)+'</ul>':'')+(B.length?'<ul class="bt">'+chips(B)+'</ul>':'');})()+'</div>';
     if(!out&&(L.length||hol[k]))ag+='<div class="ag'+(dw===0?' sun':dw===6?' sat':'')+(hol[k]?' hol':'')+(k===tk?' today':k<tk?' past':'')+'"><div class="agd"><b>'+d.getDate()+'</b><span>'+W[dw]+(k===tk?' · 오늘':'')+'</span></div><ul>'+(hol[k]?'<li class="ev hd">'+esc(hol[k])+'</li>':'')+chips(L)+'</ul></div>';
   }
   $('cgrid').innerHTML=g;
