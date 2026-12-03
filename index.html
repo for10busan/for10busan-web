@@ -418,6 +418,7 @@ footer{background:linear-gradient(180deg,#ffdfe3 0%,#ffbfc8 100%)}
 .schside li{padding:9px 0;border-bottom:1px solid #eeeeee;font-size:14px;line-height:1.45;color:#333336}
 .schside li b{display:block;color:#e8740c;font-size:13px}
 .schside li.past{opacity:.4}
+.schside .etc h3{color:#e8740c}
 .cal{background:#ffffff;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06);min-width:0}
 .calbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .calnav{width:44px;height:44px;border:1.5px solid #111111;background:#ffffff;color:#111111;font:700 24px/1 sans-serif;cursor:pointer;flex:none}
@@ -1079,7 +1080,7 @@ function build(s){
   $('schtitle').textContent=s.title;
   var h='<p class="yy">'+esc(s.year||'')+'</p>';
   (s.side||[]).forEach(function(x){h+='<div><h3>'+esc(x.h)+'</h3><p>'+esc(x.v).replace(/\n/g,'<br>')+'</p></div>';});
-  if(s.etc&&s.etc.length){h+='<div class="etc"><h3>기타 일정</h3><ul>';s.etc.forEach(function(x){var a=pd(x[0]),b=x[2]?pd(x[2]):a;h+='<li'+(b<today?' class="past"':'')+'><b>'+md(a)+(x[2]?' ~ '+md(b):'')+'</b>'+esc(x[1])+'</li>';});h+='</ul></div>';}
+  if(s.etc&&s.etc.length){h+='<div class="etc"><h3>기타 일정</h3><ul>';s.etc.forEach(function(x){var a=pd(x[0]),b=x[2]?pd(x[2]):a;h+='<li'+(b<today?' class="past"':'')+'><b>'+md(a)+(x[2]?' ~ '+md(b):'')+'</b>'+esc(x[1]).replace(/\n/g,'<br>')+'</li>';});h+='</ul></div>';}
   $('schside').innerHTML=h;
   /* D-day */
   var ds=Object.keys(map).filter(function(k){return k>=tk;}).sort().slice(0,4);
