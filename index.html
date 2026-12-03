@@ -453,6 +453,7 @@ footer{background:linear-gradient(180deg,#ffdfe3 0%,#ffbfc8 100%)}
 .ev.nt{background:#e7f7ee;border-color:#13a150;color:#0c7a3b}
 .ev.key{background:#e00018;border-color:#111111;color:#ffffff;font-weight:700}
 .ev.hd{background:#ffe3e6;border-color:#e00018;color:#c40015;font-weight:700}
+.ev .sd{white-space:nowrap}
 .agenda{display:none}
 .schnote{margin:18px 0 0;font-size:13px;color:#6b6b70}
 @media (max-width:1023px){.schwrap{grid-template-columns:minmax(0,1fr)}.schside{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 24px;align-items:start}.schside .yy{grid-row:span 4;font-size:52px}.schside .etc{grid-column:2/-1}.dday{grid-template-columns:repeat(2,minmax(0,1fr))}.cd{min-height:104px}.ev{font-size:11px}}
@@ -615,7 +616,10 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .cdn{gap:2px;margin-bottom:2px;min-height:18px;flex-wrap:wrap}
 .cdn b{min-width:18px;height:18px;font-size:11px}
 .cdn em{display:none}
-.cd .ev{margin:0 0 2px;padding:2px 2px 2px 3px;border-left-width:2px;font-size:9.5px;line-height:1.2;letter-spacing:-.5px;word-break:break-all}
+.cd .ev{margin:0 0 2px;padding:2px 1px 2px 2px;border-left-width:2px;font-size:9px;line-height:1.25;letter-spacing:-.7px;word-break:keep-all;overflow-wrap:anywhere}
+.cd .ev .sd{display:block;white-space:normal;font-size:8.5px;opacity:.8}
+#schedule .cal{padding:12px 6px}
+#dday,.schside .etc{display:none}
 .yn{font-size:clamp(20px,6.6vw,28px) !important;gap:4px;min-width:0}
 .yn .crown,.yn .yi{width:clamp(16px,5vw,22px);height:clamp(16px,5vw,22px)}
 .yr .yg{white-space:nowrap;font-size:clamp(9.5px,2.75vw,12px);letter-spacing:-.4px}
@@ -1082,7 +1086,8 @@ function build(s){
   $('schnote').textContent='※ 대학 사정에 따라 일정이 바뀔 수 있으니 반드시 각 대학 모집요강을 확인하세요.';
   render();
 }
-function chips(L){return L.map(function(e){return '<li class="ev '+e.k+'">'+esc(e.t)+'</li>';}).join('');}
+function fmt(t){return esc(t).replace(/·/g,'·<wbr>').replace(/\(([^)]*)\)/g,function(m,x){return '<span class="sd">('+x.replace(/\/(?=\D)/g,'/<wbr>')+')</span>';});}
+function chips(L){return L.map(function(e){return '<li class="ev '+e.k+'">'+fmt(e.t)+'</li>';}).join('');}
 function render(){
   var m=pd(set.months[mi]),y=m.getFullYear(),mo=m.getMonth(),hol=set.holidays||{};
   $('calm').innerHTML='<small>'+y+'</small>'+(mo+1)+'월<span class="caret" aria-hidden="true">▾</span>';py=y;if(!$('calpick').hidden)pick();
