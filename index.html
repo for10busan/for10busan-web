@@ -453,6 +453,9 @@ footer{background:linear-gradient(180deg,#ffdfe3 0%,#ffbfc8 100%)}
 .ev.nt{background:#e7f7ee;border-color:#13a150;color:#0c7a3b}
 .ev.key{background:#e00018;border-color:#111111;color:#ffffff;font-weight:700}
 .ev.hd{background:#ffe3e6;border-color:#e00018;color:#c40015;font-weight:700}
+.ev.ga{background:#f1ebfd;border-color:#7b4fd6;color:#5a35a8}
+.ev.na{background:#e2f5f7;border-color:#0e97ab;color:#0a6b79}
+.ev.da{background:#fdf4d6;border-color:#d19b00;color:#7a5900}
 .ev .sd{white-space:nowrap}
 .agenda{display:none}
 .schnote{margin:18px 0 0;font-size:13px;color:#6b6b70}
@@ -619,7 +622,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .cd .ev{margin:0 0 2px;padding:2px 1px 2px 2px;border-left-width:2px;font-size:9px;line-height:1.25;letter-spacing:-.7px;word-break:keep-all;overflow-wrap:anywhere}
 .cd .ev .sd{display:block;white-space:normal;font-size:8.5px;opacity:.8}
 #schedule .cal{padding:12px 6px}
-#dday,.schside .etc{display:none}
+#dday{display:none}
 .yn{font-size:clamp(20px,6.6vw,28px) !important;gap:4px;min-width:0}
 .yn .crown,.yn .yi{width:clamp(16px,5vw,22px);height:clamp(16px,5vw,22px)}
 .yr .yg{white-space:nowrap;font-size:clamp(9.5px,2.75vw,12px);letter-spacing:-.4px}
@@ -799,7 +802,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)top();});
 <button type="button" class="calnav" id="calnext" aria-label="다음 달">›</button>
 <div class="calpick" id="calpick" role="dialog" aria-label="연도·월 선택" hidden><div class="cpy" id="cpy"></div><div class="cpm" id="cpm"></div></div>
 </div>
-<ul class="legend" aria-label="범례"><li><i class="ev ex"></i>실기</li><li><i class="ev rs"></i>발표</li><li><i class="ev iv"></i>면접</li><li><i class="ev nt"></i>안내·신청</li><li><i class="ev key"></i>주요 일정</li><li><i class="ev hd"></i>공휴일</li></ul>
+<ul class="legend" aria-label="범례"><li><i class="ev ex"></i>실기</li><li><i class="ev ga"></i>가군 실기</li><li><i class="ev na"></i>나군 실기</li><li><i class="ev da"></i>다군 실기</li><li><i class="ev rs"></i>발표</li><li><i class="ev iv"></i>면접</li><li><i class="ev nt"></i>안내·신청</li><li><i class="ev key"></i>주요 일정</li><li><i class="ev hd"></i>공휴일</li></ul>
 <div class="cgrid" id="cgrid"></div>
 <div class="agenda" id="agenda"></div>
 </div>
